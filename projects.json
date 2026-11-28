@@ -19,6 +19,17 @@
     "accent": "#f97316"
   },
   {
+    "name": "Tuna Matchday",
+    "url": "https://tuna-matchday.vercel.app",
+    "repo": "https://github.com/afonsobranco/tuna-matchday",
+    "private": true,
+    "description": "Football fixtures, results and PT TV channels in Lisbon time, plus every F1 session.",
+    "category": "Everyday",
+    "icon": "ball",
+    "accent": "#15803d",
+    "keywords": "football futebol soccer f1 formula 1 liga portugal benfica sporting porto premier league champions"
+  },
+  {
     "name": "Universal Teleporter",
     "url": "https://afonsobranco.github.io/universal-teleporter/",
     "repo": "https://github.com/afonsobranco/universal-teleporter",
