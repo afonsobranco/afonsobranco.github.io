@@ -52,6 +52,16 @@
     "keywords": "deepl language portuguese"
   },
   {
+    "name": "Time Zone Helper",
+    "url": "https://afonsobranco.github.io/timezone-helper/",
+    "repo": "https://github.com/afonsobranco/timezone-helper",
+    "description": "Compare time zones, find meeting overlaps and read cron schedules in plain English.",
+    "category": "Everyday",
+    "icon": "timezone",
+    "accent": "#0d9488",
+    "keywords": "time zone timezone clock lisbon meeting cron utc dst"
+  },
+  {
     "name": "PDF Fusion",
     "url": "https://afonsobranco.github.io/pdf-fusion/",
     "repo": "https://github.com/afonsobranco/pdf-fusion",
@@ -97,6 +107,16 @@
     "accent": "#22c55e"
   },
   {
+    "name": "PWA Icon Forge",
+    "url": "https://afonsobranco.github.io/pwa-icon-forge/",
+    "repo": "https://github.com/afonsobranco/pwa-icon-forge",
+    "description": "Turn one image into a full PWA and favicon icon set, right in your browser.",
+    "category": "Developer",
+    "icon": "forge",
+    "accent": "#d97706",
+    "keywords": "pwa icon favicon manifest maskable apple touch ico generator"
+  },
+  {
     "name": "Contrast Checker",
     "url": "https://afonsobranco.github.io/contrast-checker/",
     "repo": "https://github.com/afonsobranco/contrast-checker",
@@ -104,6 +124,16 @@
     "category": "Design",
     "icon": "contrast",
     "accent": "#64748b"
+  },
+  {
+    "name": "Color Converter",
+    "url": "https://afonsobranco.github.io/color-converter/",
+    "repo": "https://github.com/afonsobranco/color-converter",
+    "description": "Convert any CSS color to HEX, RGB, HSL, OKLCH, Tailwind and more.",
+    "category": "Design",
+    "icon": "colors",
+    "accent": "#d946ef",
+    "keywords": "color colour hex rgb hsl oklch lab tailwind palette shades converter"
   },
   {
     "name": "SVG Path Lab",
