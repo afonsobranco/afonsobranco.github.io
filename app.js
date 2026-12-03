@@ -24,6 +24,13 @@
 
   var ARROW = '<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
   var GH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>';
+  var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg>';
+
+  var DAY = 864e5;
+  var NEW_DAYS = 30;       // "New" badge: repo created (or "added") in the last 30 days
+  var UPDATED_DAYS = 14;   // "Updated" badge: repo pushed in the last 14 days
+  var STALE_DAYS = 3;      // status older than this is treated as unknown
+  var RECENT_SHOWN = 4;
 
   var main = document.getElementById('main');
   var chipsEl = document.getElementById('chips');
@@ -31,9 +38,25 @@
   var subtitle = document.getElementById('subtitle');
 
   var projects = [];
+  var byHref = {};
   var categories = [];
   var active = 'All';
+  var status = null; // contents of status.json, written by the daily GitHub job
 
+  /* ---------- Saved per device ---------- */
+  function load(key) {
+    try {
+      var v = JSON.parse(localStorage.getItem(key));
+      return Array.isArray(v) ? v : [];
+    } catch (e) { return []; }
+  }
+  function save(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+  var favs = load('favs');
+  var recent = load('recent');
+
+  /* ---------- Helpers ---------- */
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -59,6 +82,41 @@
     return /^#[0-9a-f]{3,8}$/i.test(c || '') ? c : '#0f766e';
   }
 
+  function daysAgo(iso) {
+    var t = Date.parse(iso);
+    return isNaN(t) ? Infinity : (Date.now() - t) / DAY;
+  }
+
+  function fmtDate(iso) {
+    try {
+      return new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    } catch (e) { return iso; }
+  }
+
+  function relDays(iso) {
+    var d = Math.floor(daysAgo(iso));
+    return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago';
+  }
+
+  /* ---------- Status & freshness (from status.json) ---------- */
+  function info(p) {
+    return status && status.tools && status.tools[p.url] || null;
+  }
+
+  function statusOf(p) {
+    var s = info(p);
+    if (!s || typeof s.ok !== 'boolean' || daysAgo(status.checkedAt) > STALE_DAYS) return null;
+    return s;
+  }
+
+  function freshness(p) {
+    var s = info(p) || {};
+    if (daysAgo(p.added) <= NEW_DAYS || daysAgo(s.createdAt) <= NEW_DAYS) return { cls: 'new', label: 'New' };
+    if (daysAgo(s.pushedAt) <= UPDATED_DAYS) return { cls: 'updated', label: 'Updated', title: 'Updated ' + relDays(s.pushedAt) };
+    return null;
+  }
+
+  /* ---------- Rendering ---------- */
   function tileHtml(p) {
     var svg = ICONS[p.icon];
     if (svg) return '<svg viewBox="0 0 24 24" aria-hidden="true">' + svg + '</svg>';
@@ -66,20 +124,52 @@
   }
 
   function cardHtml(p) {
+    var isFav = favs.indexOf(p.href) !== -1;
+    var st = statusOf(p);
+    var fresh = freshness(p);
+
+    var dotCls = st ? (st.ok ? ' up' : ' down') : '';
+    var dotTitle = st
+      ? (st.ok ? 'Online' : 'Down' + (st.since ? ' since ' + fmtDate(st.since) : '')) + ' · checked ' + fmtDate(status.checkedAt)
+      : '';
+    var badge = '<span class="badge' + dotCls + '"' + (dotTitle ? ' title="' + esc(dotTitle) + '"' : '') + '>' +
+      esc(hostLabel(p.href)) +
+      (st ? '<span class="sr-only">, ' + (st.ok ? 'online' : 'down') + '</span>' : '') +
+      '</span>' +
+      (st && !st.ok ? '<span class="down-label">Down</span>' : '');
+
     var code = p.repo && !p.private && safeUrl(p.repo)
       ? '<a class="code-link" href="' + esc(safeUrl(p.repo)) + '" target="_blank" rel="noopener" aria-label="Source code for ' + esc(p.name) + '">' + GH + 'Code</a>'
       : '';
+
+    var pill = fresh
+      ? '<span class="pill ' + fresh.cls + '"' + (fresh.title ? ' title="' + esc(fresh.title) + '"' : '') + '>' + fresh.label + '</span>'
+      : '';
+
     return (
       '<article class="card" style="--accent:' + safeColor(p.accent) + '">' +
         '<div class="tile">' + tileHtml(p) + '</div>' +
         '<div class="card-body">' +
-          '<h3><a class="card-link" href="' + esc(p.href) + '" target="_blank" rel="noopener">' + esc(p.name) + '</a></h3>' +
+          '<h3><a class="card-link" href="' + esc(p.href) + '" target="_blank" rel="noopener">' + esc(p.name) + ARROW + '</a>' + pill + '</h3>' +
           '<p>' + esc(p.description) + '</p>' +
-          '<div class="meta"><span class="badge">' + esc(hostLabel(p.href)) + '</span>' + code + '</div>' +
+          '<div class="meta">' + badge + code + '</div>' +
         '</div>' +
-        ARROW +
+        '<button class="star" type="button" data-fav="' + esc(p.href) + '" aria-pressed="' + isFav + '" ' +
+          'aria-label="' + (isFav ? 'Remove ' : 'Add ') + esc(p.name) + (isFav ? ' from' : ' to') + ' favorites" ' +
+          'title="' + (isFav ? 'Remove from favorites' : 'Add to favorites') + '">' + STAR + '</button>' +
       '</article>'
     );
+  }
+
+  function sectionHtml(key, title, items, extra) {
+    var id = 'g-' + key;
+    return '<section class="group" data-sec="' + key + '" aria-labelledby="' + id + '">' +
+      '<div class="group-head"><h2 id="' + id + '">' + esc(title) + '<span class="n">' + items.length + '</span></h2>' + (extra || '') + '</div>' +
+      '<div class="grid">' + items.map(cardHtml).join('') + '</div></section>';
+  }
+
+  function slugify(s) {
+    return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   }
 
   function matches(p, term) {
@@ -102,19 +192,72 @@
     var term = q.value.trim().toLowerCase();
     var html = '';
     var total = 0;
+
+    // Favorites and Recent only on the unfiltered view
+    if (active === 'All' && !term) {
+      var favItems = favs.map(function (h) { return byHref[h]; }).filter(Boolean);
+      if (favItems.length) html += sectionHtml('favorites', 'Favorites', favItems);
+      var recItems = recent
+        .filter(function (h) { return favs.indexOf(h) === -1; })
+        .map(function (h) { return byHref[h]; })
+        .filter(Boolean)
+        .slice(0, RECENT_SHOWN);
+      if (recItems.length) {
+        html += sectionHtml('recent', 'Recent', recItems, '<button type="button" class="text-btn" data-clear-recent>Clear</button>');
+      }
+    }
+
     categories.forEach(function (c) {
       if (active !== 'All' && active !== c) return;
       var items = projects.filter(function (p) { return p.category === c && matches(p, term); });
       if (!items.length) return;
       total += items.length;
-      var id = 'g-' + c.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      html += '<section class="group" aria-labelledby="' + id + '">' +
-        '<h2 id="' + id + '">' + esc(c) + '<span class="n">' + items.length + '</span></h2>' +
-        '<div class="grid">' + items.map(cardHtml).join('') + '</div></section>';
+      html += sectionHtml('cat-' + slugify(c), c, items);
     });
+
     main.innerHTML = total ? html : '<p class="status">No tools match “' + esc(q.value.trim()) + '”.</p>';
     renderChips();
   }
+
+  /* ---------- Interactions ---------- */
+  function toggleFav(href, btn) {
+    var i = favs.indexOf(href);
+    if (i === -1) favs.push(href); else favs.splice(i, 1);
+    save('favs', favs);
+    var sec = btn.closest('section') && btn.closest('section').getAttribute('data-sec');
+    render();
+    // Keep keyboard focus on the same star (or the copy in its category if its section went away)
+    var sel = '.star[data-fav="' + (window.CSS && CSS.escape ? CSS.escape(href) : href) + '"]';
+    var again = main.querySelector('[data-sec="' + sec + '"] ' + sel) || main.querySelector('[data-sec^="cat-"] ' + sel);
+    if (again) again.focus();
+  }
+
+  var renderTimer;
+  function remember(href) {
+    recent = [href].concat(recent.filter(function (h) { return h !== href; })).slice(0, 8);
+    save('recent', recent);
+    // Re-render a moment later, so the list doesn't jump under the click
+    clearTimeout(renderTimer);
+    renderTimer = setTimeout(render, 800);
+  }
+
+  main.addEventListener('click', function (e) {
+    var star = e.target.closest('.star');
+    if (star) { toggleFav(star.getAttribute('data-fav'), star); return; }
+    if (e.target.closest('[data-clear-recent]')) { recent = []; save('recent', recent); render(); q.focus(); return; }
+    var link = e.target.closest('.card-link');
+    if (link) remember(link.getAttribute('href'));
+  });
+
+  main.addEventListener('auxclick', function (e) {
+    var link = e.button === 1 && e.target.closest('.card-link');
+    if (link) remember(link.getAttribute('href'));
+  });
+
+  // Another tab (or the home-screen shortcut page) may have changed favorites/recent
+  window.addEventListener('storage', function (e) {
+    if (e.key === 'favs' || e.key === 'recent') { favs = load('favs'); recent = load('recent'); render(); }
+  });
 
   chipsEl.addEventListener('click', function (e) {
     var btn = e.target.closest('.chip');
@@ -138,6 +281,11 @@
     }
   });
 
+  /* ---------- Load data ---------- */
+  var statusReq = fetch('status.json', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .catch(function () { return null; });
+
   fetch('projects.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (list) {
@@ -147,15 +295,19 @@
         })
         .filter(function (p) { return p.name && p.href && !p.hidden; });
       projects.forEach(function (p) {
+        byHref[p.href] = p;
         if (categories.indexOf(p.category) === -1) categories.push(p.category);
       });
       subtitle.textContent = projects.length + ' web tools, one link';
       render();
+      return statusReq;
+    })
+    .then(function (s) {
+      if (s && s.tools) { status = s; render(); }
     })
     .catch(function () {
       main.innerHTML = '<p class="status">Couldn’t load the tool list. Check your connection and reload.</p>';
     });
-
   /* ---------- Theme: system → light → dark ---------- */
   var root = document.documentElement;
   var themeBtn = document.getElementById('theme');

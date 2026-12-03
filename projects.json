@@ -1,6 +1,7 @@
 [
   {
     "name": "Tuna Weather",
+    "shortcut": true,
     "url": "https://tuna-weather-app.vercel.app",
     "repo": "https://github.com/afonsobranco/tuna-weather-app",
     "description": "Weather forecasts plus the stories of every place.",
@@ -10,6 +11,7 @@
   },
   {
     "name": "Ascent",
+    "shortcut": true,
     "url": "https://ascent-console.vercel.app",
     "repo": "https://github.com/afonsobranco/ascent-training",
     "private": true,
@@ -20,6 +22,7 @@
   },
   {
     "name": "Tuna Matchday",
+    "shortcut": true,
     "url": "https://tuna-matchday.vercel.app",
     "repo": "https://github.com/afonsobranco/tuna-matchday",
     "private": true,
@@ -40,6 +43,7 @@
   },
   {
     "name": "Translate",
+    "shortcut": true,
     "url": "https://deepl-translate-pwa.netlify.app",
     "description": "DeepL-powered translator with European Portuguese support.",
     "category": "Everyday",

@@ -4,13 +4,14 @@
    those, it only answers requests for the hub's own files listed below and lets
    everything else go straight to the network. */
 
-const CACHE = 'tuna-hub-v1';
+const CACHE = 'tuna-hub-v2';
 const SHELL = [
   '/',
   '/index.html',
   '/styles.css',
   '/app.js',
   '/projects.json',
+  '/status.json',
   '/manifest.webmanifest',
   '/icons/icon.svg',
   '/icons/icon-192.png',
@@ -20,7 +21,10 @@ const SHELL = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting())
+    // One by one, so a missing file (e.g. status.json before the first check) doesn't block install
+    caches.open(CACHE)
+      .then((cache) => Promise.all(SHELL.map((path) => cache.add(path).catch(() => {}))))
+      .then(() => self.skipWaiting())
   );
 });
 

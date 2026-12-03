@@ -1,0 +1,4 @@
+# Repos that have a live page but should NOT be on the hub.
+# One repo name per line. The daily check won't list these in the "Not on the hub yet" issue.
+
+ASCENT  # Claude Trail page, not a tool
