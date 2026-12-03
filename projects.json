@@ -21,6 +21,16 @@
     "accent": "#f97316"
   },
   {
+    "name": "WOD Timer",
+    "url": "https://afonsobranco.github.io/wod-timer/",
+    "repo": "https://github.com/afonsobranco/wod-timer",
+    "description": "CrossFit interval timer: EMOM, AMRAP, Tabata and For Time, with huge digits.",
+    "category": "Everyday",
+    "icon": "wod",
+    "accent": "#e11d48",
+    "keywords": "crossfit wod emom amrap tabata interval timer stopwatch workout gym ascent"
+  },
+  {
     "name": "Tuna Matchday",
     "shortcut": true,
     "url": "https://tuna-matchday.vercel.app",
@@ -60,6 +70,26 @@
     "icon": "timezone",
     "accent": "#0d9488",
     "keywords": "time zone timezone clock lisbon meeting cron utc dst"
+  },
+  {
+    "name": "Subscription Tracker",
+    "url": "https://afonsobranco.github.io/subscription-tracker/",
+    "repo": "https://github.com/afonsobranco/subscription-tracker",
+    "description": "Subscription costs per month and year, upcoming renewals and trial endings, on-device.",
+    "category": "Everyday",
+    "icon": "subs",
+    "accent": "#059669",
+    "keywords": "subscriptions renewals budget money netflix spotify recurring costs trial"
+  },
+  {
+    "name": "Trip Checklist",
+    "url": "https://afonsobranco.github.io/trip-checklist/",
+    "repo": "https://github.com/afonsobranco/trip-checklist",
+    "description": "Reusable packing lists you tick off, pack to come home and improve after every trip.",
+    "category": "Everyday",
+    "icon": "trip",
+    "accent": "#65a30d",
+    "keywords": "packing list travel trip checklist luggage viagem mala"
   },
   {
     "name": "PDF Fusion",
@@ -115,6 +145,16 @@
     "icon": "forge",
     "accent": "#d97706",
     "keywords": "pwa icon favicon manifest maskable apple touch ico generator"
+  },
+  {
+    "name": "Diff Checker",
+    "url": "https://afonsobranco.github.io/diff-checker/",
+    "repo": "https://github.com/afonsobranco/diff-checker",
+    "description": "Compare two texts or HTML snippets and see every change, word by word.",
+    "category": "Developer",
+    "icon": "diff",
+    "accent": "#0e7490",
+    "keywords": "diff compare text html changes versions translation patch"
   },
   {
     "name": "Contrast Checker",

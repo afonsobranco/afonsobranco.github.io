@@ -22,6 +22,10 @@
     forge: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 7.25 13.4 10.6 16.75 12 13.4 13.4 12 16.75 10.6 13.4 7.25 12 10.6 10.6Z"/>',
     colors: '<circle cx="9" cy="9" r="6.5"/><circle cx="15" cy="15" r="6.5"/>',
     timezone: '<path d="M21 12a9 9 0 1 0-9 9"/><path d="M3.6 9h16.8M3.6 15H11"/><path d="M12 3a15 15 0 0 0 0 18M12 3a15 15 0 0 1 4 8"/><circle cx="18" cy="18" r="4"/><path d="M18 16.5V18l1 1"/>',
+    wod: '<path d="M10 2h4"/><path d="M12 2v3"/><circle cx="12" cy="14" r="8"/><path d="m18.5 7.5 1.5-1.5"/><path d="M13 10l-3 4h4l-3 4"/>',
+    diff: '<rect x="3" y="3" width="8" height="18" rx="2"/><rect x="13" y="3" width="8" height="18" rx="2"/><path d="M5.5 8h3M15.5 8h3M17 6.5v3M5.5 13h3M15.5 13h3M5.5 17h2M15.5 17h3"/>',
+    subs: '<rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M15.5 15a3.5 3.5 0 1 1-3.5-3.5"/><path d="m10.5 10 1.5 1.5-1.5 1.5"/>',
+    trip: '<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="m8.5 13.5 2.5 2.5 4.5-5"/>',
     tool: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>'
   };
 
