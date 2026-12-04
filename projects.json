@@ -132,6 +132,27 @@
     "keywords": "electricity eletricidade energy energia kwh tariff tarifa bi-horário tri-horário vazio cheias ponta appliance"
   },
   {
+    "name": "Net Salary (PT)",
+    "id": "net-salary",
+    "url": "https://afonsobranco.github.io/net-salary-pt/",
+    "repo": "https://github.com/afonsobranco/net-salary-pt",
+    "description": "Gross to net pay in Portugal on the 2026 IRS tables, with subsidies and IRS Jovem.",
+    "category": "Everyday",
+    "icon": "salary",
+    "accent": "#be185d",
+    "keywords": "salary salário líquido bruto net gross irs retenção segurança social subsídio duodécimos irs jovem payslip"
+  },
+  {
+    "name": "Mortgage Simulator",
+    "url": "https://afonsobranco.github.io/mortgage-simulator/",
+    "repo": "https://github.com/afonsobranco/mortgage-simulator",
+    "description": "Euribor + spread to monthly payment, TAEG, IMT and early repayment for a PT mortgage.",
+    "category": "Everyday",
+    "icon": "mortgage",
+    "accent": "#4d7c0f",
+    "keywords": "mortgage crédito habitação euribor spread tan taeg imt prestação amortização antecipada loan house casa"
+  },
+  {
     "name": "PDF Fusion",
     "url": "https://afonsobranco.github.io/pdf-fusion/",
     "repo": "https://github.com/afonsobranco/pdf-fusion",
