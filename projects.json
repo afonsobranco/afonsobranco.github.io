@@ -92,6 +92,36 @@
     "keywords": "packing list travel trip checklist luggage viagem mala"
   },
   {
+    "name": "Garage",
+    "url": "https://afonsobranco.github.io/garage/",
+    "repo": "https://github.com/afonsobranco/garage",
+    "description": "Car logbook: fuel consumption, running costs, servicing, and IPO and IUC reminders.",
+    "category": "Everyday",
+    "icon": "car",
+    "accent": "#1e40af",
+    "keywords": "car carro fuel combustível consumption l/100km maintenance manutenção ipo inspeção iuc insurance seguro"
+  },
+  {
+    "name": "Price per Kilo",
+    "url": "https://afonsobranco.github.io/price-per-kilo/",
+    "repo": "https://github.com/afonsobranco/price-per-kilo",
+    "description": "Compare supermarket packs per kg, litre or unit, deals like leve 3 pague 2 included.",
+    "category": "Everyday",
+    "icon": "scale",
+    "accent": "#92400e",
+    "keywords": "supermarket supermercado price preço kilo kg litre unit compare deal promoção leve pague"
+  },
+  {
+    "name": "Warranty Vault",
+    "url": "https://afonsobranco.github.io/warranty-vault/",
+    "repo": "https://github.com/afonsobranco/warranty-vault",
+    "description": "Receipt photos, warranty end dates and return deadlines, kept only on your phone.",
+    "category": "Everyday",
+    "icon": "receipt",
+    "accent": "#78716c",
+    "keywords": "warranty garantia receipt fatura talão return devolução purchase compra"
+  },
+  {
     "name": "PDF Fusion",
     "url": "https://afonsobranco.github.io/pdf-fusion/",
     "repo": "https://github.com/afonsobranco/pdf-fusion",

@@ -28,7 +28,7 @@ Add an entry to [`projects.json`](projects.json), then commit and push. The page
 | `category` | no | Any text. A new category gets its own section and filter chip on its own. Defaults to "Other". |
 | `repo` | no | Shows a "Code" link, and gives the card its New/Updated badge |
 | `private` | no | `true` hides the Code link (private repos get no New/Updated badge) |
-| `icon` | no | One of `weather`, `mountain`, `ball`, `translate`, `teleport`, `pdf`, `record`, `compress`, `code`, `regex`, `contrast`, `path`, `glass`, `ratio`, `forge`, `colors`, `timezone`, `wod`, `diff`, `subs`, `trip`, `tool`. Anything else shows the first letter of the name. To add a new icon, add an SVG to `ICONS` in `app.js`. |
+| `icon` | no | One of `weather`, `mountain`, `ball`, `translate`, `teleport`, `pdf`, `record`, `compress`, `code`, `regex`, `contrast`, `path`, `glass`, `ratio`, `forge`, `colors`, `timezone`, `wod`, `diff`, `subs`, `trip`, `car`, `scale`, `receipt`, `tool`. Anything else shows the first letter of the name. To add a new icon, add an SVG to `ICONS` in `app.js`. |
 | `accent` | no | Hex color for the icon tile |
 | `keywords` | no | Extra words for search |
 | `shortcut` | no | `true` adds the tool to the app icon's long-press menu on Android (first 4 only) |
