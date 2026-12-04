@@ -32,6 +32,9 @@
     energy: '<circle cx="12" cy="12" r="9.5"/><path d="m13 6.5-4 6h5l-3.5 5.5"/>',
     salary: '<rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M16 9.2a3.6 3.6 0 1 0 0 5.6"/><path d="M8.5 11h5M8.5 13h5"/>',
     mortgage: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="m9.5 17 5-5"/><circle cx="9.7" cy="12.2" r=".6"/><circle cx="14.3" cy="16.8" r=".6"/>',
+    cards: '<rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 9v6M9 9v6M11.5 9v6M15 9v6M18 9v6"/>',
+    homecheck: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="m9 14 2 2 4-4"/>',
+    recipe: '<path d="M5 4h11l-1.2 15.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M15.7 7h1.8a2.5 2.5 0 0 1 0 5h-2.2"/><path d="M8 9h3M8 13h3M8 17h3"/>',
     tool: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>'
   };
 

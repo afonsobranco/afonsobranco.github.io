@@ -153,6 +153,36 @@
     "keywords": "mortgage crédito habitação euribor spread tan taeg imt prestação amortização antecipada loan house casa"
   },
   {
+    "name": "Loyalty Cards",
+    "url": "https://afonsobranco.github.io/loyalty-cards/",
+    "repo": "https://github.com/afonsobranco/loyalty-cards",
+    "description": "Store cards on your phone: big barcode at the till, add by typing or scanning, offline.",
+    "category": "Everyday",
+    "icon": "cards",
+    "accent": "#7e22ce",
+    "keywords": "loyalty cartão cliente card barcode código de barras qr wallet continente pingo doce lidl decathlon"
+  },
+  {
+    "name": "Home Maintenance",
+    "url": "https://afonsobranco.github.io/home-maintenance/",
+    "repo": "https://github.com/afonsobranco/home-maintenance",
+    "description": "Recurring household jobs: see what's due this week, log it done, export reminders.",
+    "category": "Everyday",
+    "icon": "homecheck",
+    "accent": "#0369a1",
+    "keywords": "home casa maintenance manutenção chores tarefas filter filtro descale boiler esquentador smoke alarm reminder lembrete"
+  },
+  {
+    "name": "Recipe Scaler",
+    "url": "https://afonsobranco.github.io/recipe-scaler/",
+    "repo": "https://github.com/afonsobranco/recipe-scaler",
+    "description": "Scale recipes, turn cups and spoons into grams, and run several kitchen timers at once.",
+    "category": "Everyday",
+    "icon": "recipe",
+    "accent": "#c2410c",
+    "keywords": "recipe receita scale cups chávena grams gramas colher kitchen cozinha timer temporizador oven forno convert"
+  },
+  {
     "name": "PDF Fusion",
     "url": "https://afonsobranco.github.io/pdf-fusion/",
     "repo": "https://github.com/afonsobranco/pdf-fusion",
