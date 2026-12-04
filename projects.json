@@ -122,6 +122,16 @@
     "keywords": "warranty garantia receipt fatura talão return devolução purchase compra"
   },
   {
+    "name": "Energy Cost",
+    "url": "https://afonsobranco.github.io/energy-cost/",
+    "repo": "https://github.com/afonsobranco/energy-cost",
+    "description": "What each appliance use costs on your tariff, and the cheapest hour to run it.",
+    "category": "Everyday",
+    "icon": "energy",
+    "accent": "#ca8a04",
+    "keywords": "electricity eletricidade energy energia kwh tariff tarifa bi-horário tri-horário vazio cheias ponta appliance"
+  },
+  {
     "name": "PDF Fusion",
     "url": "https://afonsobranco.github.io/pdf-fusion/",
     "repo": "https://github.com/afonsobranco/pdf-fusion",
