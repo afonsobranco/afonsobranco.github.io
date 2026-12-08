@@ -103,6 +103,16 @@
     "keywords": "car carro fuel combustível consumption l/100km maintenance manutenção ipo inspeção iuc insurance seguro"
   },
   {
+    "name": "Fuel Finder",
+    "url": "https://afonsobranco.github.io/fuel-finder/",
+    "repo": "https://github.com/afonsobranco/fuel-finder",
+    "description": "Cheapest diesel, petrol or LPG near you, from DGEG's official price list.",
+    "category": "Everyday",
+    "icon": "fuel",
+    "accent": "#ea580c",
+    "keywords": "fuel combustível gasóleo diesel gasolina petrol gpl lpg price preço station posto bomba dgeg cheapest barato"
+  },
+  {
     "name": "Price per Kilo",
     "url": "https://afonsobranco.github.io/price-per-kilo/",
     "repo": "https://github.com/afonsobranco/price-per-kilo",
