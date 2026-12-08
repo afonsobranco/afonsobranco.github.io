@@ -221,6 +221,16 @@
     "accent": "#14b8a6"
   },
   {
+    "name": "Doc Scanner",
+    "url": "https://afonsobranco.github.io/doc-scanner/",
+    "repo": "https://github.com/afonsobranco/doc-scanner",
+    "description": "Photograph documents into a cropped, straightened, cleaned-up PDF, all on your device.",
+    "category": "Files & Media",
+    "icon": "scan",
+    "accent": "#3b5bdb",
+    "keywords": "scanner digitalizar digitalização documento document pdf camera câmara scan receipt recibo fatura invoice contract contrato"
+  },
+  {
     "name": "CharCode",
     "url": "https://afonsobranco.github.io/Charcode/",
     "repo": "https://github.com/afonsobranco/Charcode",
