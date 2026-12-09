@@ -3,7 +3,7 @@
 Tuna Sync keeps an app's saved data in the user's own Google Drive, in the hidden per-app folder (`appDataFolder`). It needs no server, no account system and no dependencies. Google's GIS script loads lazily, only when someone connects. The whole module is one classic script, `v1/tuna-sync.js`, about 1,000 lines.
 
 - **Versioned URL:** `https://afonsobranco.github.io/sync/v1/tuna-sync.js`. Breaking changes will go to `v2/`; `v1/` only gets fixes.
-- **Config:** `v1/config.js`. While `GOOGLE_CLIENT_ID` is empty, every chip and sheet says **"Sync isn't set up yet"** and the module makes no network calls.
+- **Config:** `v1/config.js`. While `GOOGLE_CLIENT_ID` is empty, every chip and sheet says **"Sync isn't set up yet"** and the module makes no network calls. `REDIRECT_READY` stays `false` until the redirect URIs below are registered. While it's false, sign-in always uses the popup (iPhone included) and there is no automatic reconnect, because a redirect to an unregistered URI would leave the user on Google's `redirect_uri_mismatch` page.
 - **If the hub copy is unreachable** (offline on a first visit, or blocked), `window.TunaSync` is simply undefined. Apps must guard for that (`window.TunaSync?.changed()`) and then work exactly as before. Checked in headless Chrome with `/sync/v1/*` blocked.
 
 ## Add it to an app (≤10 lines)
@@ -86,6 +86,8 @@ Chips are any element with `data-tuna-sync` (or `data-tuna-sync="other-app"`). T
 
 Google gives browser apps an access token that lasts about **1 hour**. There is **no refresh token** in the browser flows, and an interactive request must come from a user gesture. Tuna Sync works around this as follows:
 
+Until `REDIRECT_READY` is `true`, the redirect cells below behave like the popup (including on iPhone, where popups from an installed app may fail), and "next app start" needs a tap everywhere.
+
 | Platform | Connect | Changes while the token is live | After the hour, app still open | Next app start |
 |---|---|---|---|---|
 | Desktop Chrome / Edge / Firefox / Safari | tap (popup) | automatic | changes queue, chip says **Resume sync**: one tap | **automatic**: a silent full-page redirect to Google and back (`prompt=none`), if still signed in to Google in that browser |
@@ -93,7 +95,7 @@ Google gives browser apps an access token that lasts about **1 hour**. There is 
 | iPhone/iPad Safari tab | tap (redirect: the page reloads through Google) | automatic | one tap (redirect) | automatic (silent redirect) |
 | iPhone/iPad installed to Home Screen | tap (redirect) | automatic | one tap (redirect) | automatic **if** the Google sign-in cookie lives in the installed app's own storage. iOS keeps that storage separate from Safari. Expect one tap now and then |
 
-- The silent redirect runs only when the device is online, Google answers a quick probe, and "Reconnect automatically" is on (the default; toggle it in the sheet). It runs at most once per 10 minutes, and backs off for 6 hours after a failure, so it can never loop.
+- The silent redirect runs only when `REDIRECT_READY` is `true` in `config.js`, the device is online, Google answers a quick probe, and "Reconnect automatically" is on (the default; toggle it in the sheet). It runs at most once per 10 minutes, and backs off for 6 hours after a failure, so it can never loop.
 - When the silent redirect fails, the app simply shows **Resume sync**.
 - Pulls happen at start-up, when the app comes back to the foreground (at most every 30 s), and on `online`.
 
@@ -139,7 +141,7 @@ http://localhost:8117/
 
 **Audience:** keep **Testing**, and add each person's Google account under **Test users**.
 
-**Config:** paste the Client ID into `sync/v1/config.js` (`GOOGLE_CLIENT_ID`) and push. Apps pick it up on their next network-first load.
+**Config:** the Client ID is in `sync/v1/config.js` (`GOOGLE_CLIENT_ID`, added 2026-12-09). Once the redirect URIs above are saved in the client, set `REDIRECT_READY = true` and push. Apps pick up config changes on their next network-first load.
 
 ### End-to-end check once the Client ID is in
 

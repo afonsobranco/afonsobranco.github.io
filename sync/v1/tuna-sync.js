@@ -623,7 +623,10 @@
     }
     return gisPromise;
   }
-  const usePopup = () => (config.FLOW || 'auto') === 'popup' || ((config.FLOW || 'auto') === 'auto' && !isIOS());
+  // Until the redirect URIs are registered in the OAuth client (config.REDIRECT_READY), never leave the page:
+  // a redirect to an unregistered URI strands the user on Google's redirect_uri_mismatch error page.
+  const redirectReady = () => config.REDIRECT_READY === true;
+  const usePopup = () => !redirectReady() || (config.FLOW || 'auto') === 'popup' || ((config.FLOW || 'auto') === 'auto' && !isIOS());
 
   function popupToken(scopes, hint) {
     return new Promise((resolve, reject) => {
@@ -657,6 +660,8 @@
 
   /* Silent reconnect: a full-page hop to Google with prompt=none. Only at start-up, when online, at most once per guard window. */
   async function maybeSilentReconnect(engine) {
+    await configReady;
+    if (!configured() || !redirectReady()) return false;
     const st = engine._state();
     const p = prefs();
     if (!st.connected || !st.account || !p.autoResume || (p.silentGuardUntil || 0) > Date.now() || redirectResult) return false;
@@ -836,7 +841,7 @@ dialog.ts-dlg::backdrop{background:rgba(6,14,22,.55)}
       else if (s.state === 'paused') html += `<p class="ts-p">Google gives these tools access for about an hour at a time. Your changes are kept on this device and sync as soon as you resume.</p><div class="ts-btns"><button type="button" class="ts-btn ts-primary" data-act="resume">Resume sync</button></div>`;
       else html += `<div class="ts-btns"><button type="button" class="ts-btn ts-primary" data-act="sync"${online() && s.state !== 'syncing' ? '' : ' disabled'}>Sync now</button></div>`;
       if (s.state === 'error' && (s.error || s.lastError)) html += `<p class="ts-note">${esc(s.error || s.lastError)}</p>`;
-      html += `<label class="ts-switch"><input type="checkbox" data-act="auto"${p.autoResume ? ' checked' : ''}><span>Reconnect automatically when the app opens<small>When the hour-long Google access has run out, the app briefly visits Google and comes straight back. Turn off to tap “Resume sync” instead.</small></span></label>
+      html += (redirectReady() ? `<label class="ts-switch"><input type="checkbox" data-act="auto"${p.autoResume ? ' checked' : ''}><span>Reconnect automatically when the app opens<small>When the hour-long Google access has run out, the app briefly visits Google and comes straight back. Turn off to tap “Resume sync” instead.</small></span></label>` : '') + `
         <div class="ts-btns" style="margin-top:14px"><button type="button" class="ts-btn" data-act="disconnect">Disconnect</button><button type="button" class="ts-btn ts-danger" data-act="delete">Delete Drive copy</button></div>
         <p class="ts-note">Stored in the hidden app folder of ${esc(s.account ? s.account.email : 'your Drive')}. To revoke access entirely, remove it in your Google Account under Security → Third-party connections.</p>`;
     }
