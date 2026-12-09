@@ -156,19 +156,85 @@
     catch (e) { return false; }
   }
 
+  /* ---------- Strings: English by default; register({ locale: 'pt-PT' }) or register({ strings: { 'English text': '…' } }) ---------- */
+  const LOCALES = {
+    'pt-PT': {
+      'Sync': 'Sincronizar', "Sync isn't set up yet": 'A sincronização ainda não está configurada',
+      'Sync off': 'Sinc. desligada', 'Google Drive sync is off': 'A sincronização com o Google Drive está desligada',
+      'Connecting…': 'A ligar…', 'Connecting to Google Drive…': 'A ligar ao Google Drive…',
+      'Syncing…': 'A sincronizar…', 'Syncing with Google Drive…': 'A sincronizar com o Google Drive…',
+      'Saving…': 'A guardar…', 'Changes will sync in a moment': 'As alterações vão ser sincronizadas daqui a pouco',
+      'Offline': 'Sem ligação', "Offline: changes are kept and will sync when you're back online": 'Sem ligação: as alterações ficam guardadas e são sincronizadas quando voltar a ter rede',
+      'Resume sync': 'Retomar sincronização', 'Sync paused: tap to resume (Google access expired)': 'Sincronização em pausa: toque para retomar (o acesso à Google expirou)',
+      'Choose version': 'Escolher versão', 'Two different versions: tap to choose which to keep': 'Há duas versões diferentes: toque para escolher qual manter',
+      'Sync error': 'Erro de sincronização', 'Sync error: {msg}': 'Erro de sincronização: {msg}', 'tap for details': 'toque para ver detalhes',
+      'Synced': 'Sincronizado', 'Sync on': 'Sinc. ligada', 'Synced {ago}': 'Sincronizado {ago}', 'Google Drive sync is on': 'A sincronização com o Google Drive está ligada',
+      'Close': 'Fechar', 'Cancel': 'Cancelar', 'This app': 'Esta app', "this app's": 'desta app', 'your Drive': 'o seu Drive', 'another device': 'outro dispositivo',
+      'This device and Drive both have data': 'Este dispositivo e o Drive têm dados',
+      'Changed in two places': 'Alterado em dois sítios',
+      '{title} already has data on this device, and your Google Drive has a saved copy too. Which one should both keep?': '{title} já tem dados neste dispositivo e o seu Google Drive também tem uma cópia guardada. Qual quer manter nos dois?',
+      'This device and your Google Drive were both changed since the last sync. Pick the version to keep; the other one is replaced.': 'Este dispositivo e o seu Google Drive foram alterados desde a última sincronização. Escolha a versão a manter; a outra é substituída.',
+      "Keep this device's version": 'Manter a versão deste dispositivo', 'Keep the Drive version': 'Manter a versão do Drive',
+      'changed {when}': 'alterado a {when}', 'From {device}': 'De {device}',
+      'Not sure? Close this, export a backup from the app first, then choose. Sync waits until you decide.': 'Na dúvida? Feche isto, exporte primeiro uma cópia de segurança na app e depois escolha. A sincronização espera pela sua decisão.',
+      'Switch Google account?': 'Mudar de conta Google?',
+      '{title} on this device was synced with <b>{from}</b>. You signed in as <b>{to}</b>.': '{title} neste dispositivo estava sincronizada com <b>{from}</b>. Iniciou sessão como <b>{to}</b>.',
+      "To keep two people's data apart, switching <b>removes this app's data from this device</b> and then loads {to}'s copy from Drive, if there is one. {from}'s Drive copy isn't touched.": 'Para não misturar os dados de duas pessoas, mudar de conta <b>apaga os dados desta app neste dispositivo</b> e depois carrega a cópia de {to} no Drive, se existir. A cópia de {from} no Drive não é alterada.',
+      'Switch and clear this device': 'Mudar e limpar este dispositivo',
+      'Google Drive sync': 'Sincronização com o Google Drive',
+      "Once it's set up, you'll be able to keep a copy of this app's data in your own Google Drive, so it survives reinstalling the app, clearing the browser or changing phone.": 'Quando estiver configurada, vai poder guardar uma cópia dos dados desta app no seu Google Drive, para não os perder ao reinstalar a app, limpar o navegador ou mudar de telemóvel.',
+      "Your data stays on this device until then. Use the app's backup export to move it by hand.": 'Até lá, os dados ficam neste dispositivo. Use a exportação de cópia de segurança da app para os passar à mão.',
+      'Keep a copy of {title} data in your own Google Drive, in a hidden app folder only these tools can open. It survives reinstalling, clearing the browser or changing phone, and keeps your devices in step.': 'Guarde uma cópia dos dados {title} no seu Google Drive, numa pasta oculta que só estas ferramentas conseguem abrir. Não se perde ao reinstalar, limpar o navegador ou mudar de telemóvel, e mantém os seus dispositivos iguais.',
+      'Nothing is sent anywhere else. You can disconnect at any time.': 'Nada é enviado para mais lado nenhum. Pode desligar quando quiser.',
+      'Connect Google Drive': 'Ligar ao Google Drive', "You're offline": 'Está sem ligação',
+      'Last sync': 'Última sincronização', 'Not yet': 'Ainda não', 'Drive copy': 'Cópia no Drive', 'from {device}': 'de {device}', 'This device': 'Este dispositivo',
+      'Choose which version to keep': 'Escolher a versão a manter',
+      'Google gives these tools access for about an hour at a time. Your changes are kept on this device and sync as soon as you resume.': 'A Google dá acesso a estas ferramentas durante cerca de uma hora de cada vez. As suas alterações ficam guardadas neste dispositivo e são sincronizadas assim que retomar.',
+      'Sync now': 'Sincronizar agora',
+      'Reconnect automatically when the app opens': 'Voltar a ligar automaticamente ao abrir a app',
+      'When the hour-long Google access has run out, the app briefly visits Google and comes straight back. Turn off to tap “Resume sync” instead.': 'Quando a hora de acesso à Google acaba, a app passa rapidamente pela Google e volta logo. Desligue para tocar em “Retomar sincronização” em vez disso.',
+      'Disconnect': 'Desligar', 'Delete Drive copy': 'Apagar cópia no Drive',
+      'Stored in the hidden app folder of {account}. To revoke access entirely, remove it in your Google Account under Security → Third-party connections.': 'Guardado na pasta oculta de apps de {account}. Para retirar o acesso por completo, remova-o na sua Conta Google em Segurança → Ligações a terceiros.',
+      'Disconnect sync?': 'Desligar a sincronização?',
+      'This app stops syncing on this device. Your data stays here, and the copy in Drive stays there.': 'Esta app deixa de sincronizar neste dispositivo. Os dados ficam aqui e a cópia no Drive fica lá.',
+      'Delete the Drive copy?': 'Apagar a cópia no Drive?',
+      "This deletes this app's copy from your Google Drive and stops syncing here. The data on this device isn't touched, but other devices will no longer get updates.": 'Isto apaga a cópia desta app do seu Google Drive e deixa de sincronizar aqui. Os dados neste dispositivo não são alterados, mas os outros dispositivos deixam de receber atualizações.',
+      'Could not delete: reconnect and try again': 'Não foi possível apagar: volte a ligar e tente de novo',
+      'Google sign-in failed: {error}': 'O início de sessão na Google falhou: {error}',
+      'just now': 'agora mesmo', '{n} min ago': 'há {n} min', '{n} h ago': 'há {n} h', 'yesterday': 'ontem', '{n} days ago': 'há {n} dias',
+      // errors that reach the screen
+      'Not signed in': 'Sessão não iniciada', 'No connection': 'Sem ligação', 'Google access expired': 'O acesso à Google expirou',
+      'Your Google Drive is full': 'O seu Google Drive está cheio', 'The Drive copy is not readable': 'Não é possível ler a cópia no Drive',
+      'Drive has data from a newer version of this app. Reload the app to update it, then sync again.': 'O Drive tem dados de uma versão mais recente desta app. Recarregue a app para a atualizar e sincronize de novo.',
+      'A photo is missing from the Drive copy': 'Falta uma foto na cópia do Drive', 'Reconnect first': 'Volte a ligar primeiro',
+      "Couldn't reach Google": 'Não foi possível contactar a Google', 'The Google window was blocked. Tap again.': 'A janela da Google foi bloqueada. Toque de novo.',
+      'Google sign-in was closed': 'O início de sessão na Google foi fechado', 'Google sign-in failed': 'O início de sessão na Google falhou', 'Something went wrong': 'Algo correu mal',
+      // device names
+      'Android phone': 'Telemóvel Android', 'Android tablet': 'Tablet Android', 'Windows PC': 'PC Windows', 'Linux PC': 'PC Linux', 'Device': 'Dispositivo',
+    },
+  };
+  let LOCALE = 'en', OVERRIDE = {};
+  function t(str, vars) {
+    let out = Object.prototype.hasOwnProperty.call(OVERRIDE, str) ? OVERRIDE[str] : (LOCALES[LOCALE] && LOCALES[LOCALE][str]) || str;
+    if (vars) out = out.replace(/\{(\w+)\}/g, (m, k) => (vars[k] == null ? '' : String(vars[k])));
+    return out;
+  }
+  // Device labels are stored in English ("Mac · Chrome"); translate the parts when shown.
+  const tDevice = (name) => String(name || '').split(' · ').map((x) => t(x)).join(' · ');
+
   function ago(ms, now = Date.now()) {
     const s = Math.max(0, Math.round((now - ms) / 1000));
-    if (s < 45) return 'just now';
+    if (s < 45) return t('just now');
     const m = Math.round(s / 60);
-    if (m < 60) return m + ' min ago';
+    if (m < 60) return t('{n} min ago', { n: m });
     const h = Math.round(m / 60);
-    if (h < 24) return h + ' h ago';
+    if (h < 24) return t('{n} h ago', { n: h });
     const d = Math.round(h / 24);
-    return d === 1 ? 'yesterday' : d + ' days ago';
+    return d === 1 ? t('yesterday') : t('{n} days ago', { n: d });
   }
   function fmtDateTime(ms) {
     if (!ms) return '—';
-    try { return new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(ms)); }
+    try { return new Intl.DateTimeFormat(LOCALE === 'en' ? undefined : LOCALE, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(ms)); }
     catch (e) { return new Date(ms).toLocaleString(); }
   }
 
@@ -398,7 +464,7 @@
       conflictInfo = {
         first: kind === 'first',
         local: { changedAt: state.localChangedAt || null, summary: summarize(local.data), device: deviceId().name },
-        remote: { changedAt: Date.parse(env.updatedAt) || null, savedAt: Date.parse(env.savedAt) || null, summary: env.summary || '', device: env.deviceName || 'another device' },
+        remote: { changedAt: Date.parse(env.updatedAt) || null, savedAt: Date.parse(env.savedAt) || null, summary: env.summary || '', device: env.deviceName || t('another device') },
         account: state.account,
       };
       setStatus('conflict', { conflict: conflictInfo });
@@ -692,17 +758,17 @@
   function describe(s) {
     const last = s.lastSyncAt ? ago(s.lastSyncAt) : '';
     switch (s.state) {
-      case 'unconfigured': return { icon: 'off', tone: 'muted', short: 'Sync', label: "Sync isn't set up yet" };
-      case 'off': return { icon: 'off', tone: 'muted', short: 'Sync off', label: 'Google Drive sync is off' };
-      case 'connecting': return { icon: 'sync', tone: 'busy', short: 'Connecting…', label: 'Connecting to Google Drive…' };
-      case 'syncing': return { icon: 'sync', tone: 'busy', short: 'Syncing…', label: 'Syncing with Google Drive…' };
-      case 'pending': return { icon: 'sync', tone: 'busy', short: 'Saving…', label: 'Changes will sync in a moment' };
-      case 'offline': return { icon: 'off', tone: 'warn', short: 'Offline', label: "Offline: changes are kept and will sync when you're back online" };
-      case 'paused': return { icon: 'alert', tone: 'warn', short: 'Resume sync', label: 'Sync paused: tap to resume (Google access expired)' };
-      case 'conflict': return { icon: 'alert', tone: 'warn', short: 'Choose version', label: 'Two different versions: tap to choose which to keep' };
-      case 'error': return { icon: 'alert', tone: 'err', short: 'Sync error', label: 'Sync error: ' + (s.error || s.lastError || 'tap for details') };
+      case 'unconfigured': return { icon: 'off', tone: 'muted', short: t('Sync'), label: t("Sync isn't set up yet") };
+      case 'off': return { icon: 'off', tone: 'muted', short: t('Sync off'), label: t('Google Drive sync is off') };
+      case 'connecting': return { icon: 'sync', tone: 'busy', short: t('Connecting…'), label: t('Connecting to Google Drive…') };
+      case 'syncing': return { icon: 'sync', tone: 'busy', short: t('Syncing…'), label: t('Syncing with Google Drive…') };
+      case 'pending': return { icon: 'sync', tone: 'busy', short: t('Saving…'), label: t('Changes will sync in a moment') };
+      case 'offline': return { icon: 'off', tone: 'warn', short: t('Offline'), label: t("Offline: changes are kept and will sync when you're back online") };
+      case 'paused': return { icon: 'alert', tone: 'warn', short: t('Resume sync'), label: t('Sync paused: tap to resume (Google access expired)') };
+      case 'conflict': return { icon: 'alert', tone: 'warn', short: t('Choose version'), label: t('Two different versions: tap to choose which to keep') };
+      case 'error': return { icon: 'alert', tone: 'err', short: t('Sync error'), label: t('Sync error: {msg}', { msg: t(s.error || s.lastError || 'tap for details') }) };
       case 'synced': case 'idle': default:
-        return s.connected ? { icon: 'check', tone: 'ok', short: last ? 'Synced' : 'Sync on', label: last ? 'Synced ' + last : 'Google Drive sync is on' } : { icon: 'off', tone: 'muted', short: 'Sync off', label: 'Google Drive sync is off' };
+        return s.connected ? { icon: 'check', tone: 'ok', short: last ? t('Synced') : t('Sync on'), label: last ? t('Synced {ago}', { ago: last }) : t('Google Drive sync is on') } : { icon: 'off', tone: 'muted', short: t('Sync off'), label: t('Google Drive sync is off') };
     }
   }
 
@@ -763,7 +829,7 @@ dialog.ts-dlg::backdrop{background:rgba(6,14,22,.55)}
       d = document.createElement('dialog');
       d.id = id; d.className = 'ts-dlg';
       d.setAttribute('aria-labelledby', id + '-h');
-      d.innerHTML = `<div class="ts-head"><h2 id="${id}-h"></h2><button type="button" class="ts-x" data-ts-close aria-label="Close">${svg('x')}</button></div><div class="ts-body"></div>`;
+      d.innerHTML = `<div class="ts-head"><h2 id="${id}-h"></h2><button type="button" class="ts-x" data-ts-close aria-label="${esc(t('Close'))}">${svg('x')}</button></div><div class="ts-body"></div>`;
       d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-ts-close]')) d.close(''); });
       document.body.appendChild(d);
     }
@@ -773,15 +839,15 @@ dialog.ts-dlg::backdrop{background:rgba(6,14,22,.55)}
 
   function askConflict(info, opts) {
     return new Promise((resolve) => {
-      const d = makeDialog('ts-conflict', info.first ? 'This device and Drive both have data' : 'Changed in two places');
+      const d = makeDialog('ts-conflict', info.first ? t('This device and Drive both have data') : t('Changed in two places'));
       const L = info.local, R = info.remote;
       d.querySelector('.ts-body').innerHTML = `
-        <p class="ts-p">${info.first ? `${esc(opts.title || 'This app')} already has data on this device, and your Google Drive has a saved copy too. Which one should both keep?` : 'This device and your Google Drive were both changed since the last sync. Pick the version to keep; the other one is replaced.'}</p>
+        <p class="ts-p">${info.first ? t('{title} already has data on this device, and your Google Drive has a saved copy too. Which one should both keep?', { title: esc(opts.title || t('This app')) }) : t('This device and your Google Drive were both changed since the last sync. Pick the version to keep; the other one is replaced.')}</p>
         <div class="ts-choice">
-          <button type="button" class="ts-opt" data-v="local"><b>Keep this device's version</b><span>${esc(L.device)}${L.changedAt ? ' · changed ' + esc(fmtDateTime(L.changedAt)) : ''}</span>${L.summary ? `<span>${esc(L.summary)}</span>` : ''}</button>
-          <button type="button" class="ts-opt" data-v="remote"><b>Keep the Drive version</b><span>From ${esc(R.device)}${R.changedAt ? ' · changed ' + esc(fmtDateTime(R.changedAt)) : ''}</span>${R.summary ? `<span>${esc(R.summary)}</span>` : ''}</button>
+          <button type="button" class="ts-opt" data-v="local"><b>${t("Keep this device's version")}</b><span>${esc(tDevice(L.device))}${L.changedAt ? ' · ' + t('changed {when}', { when: esc(fmtDateTime(L.changedAt)) }) : ''}</span>${L.summary ? `<span>${esc(L.summary)}</span>` : ''}</button>
+          <button type="button" class="ts-opt" data-v="remote"><b>${t('Keep the Drive version')}</b><span>${t('From {device}', { device: esc(tDevice(R.device)) })}${R.changedAt ? ' · ' + t('changed {when}', { when: esc(fmtDateTime(R.changedAt)) }) : ''}</span>${R.summary ? `<span>${esc(R.summary)}</span>` : ''}</button>
         </div>
-        <p class="ts-note">Not sure? Close this, export a backup from the app first, then choose. Sync waits until you decide.</p>`;
+        <p class="ts-note">${t('Not sure? Close this, export a backup from the app first, then choose. Sync waits until you decide.')}</p>`;
       const done = (v) => { d.removeEventListener('close', onClose); resolve(v); };
       const onClose = () => done(d.returnValue === 'local' || d.returnValue === 'remote' ? d.returnValue : null);
       d.querySelectorAll('[data-v]').forEach((b) => b.addEventListener('click', () => d.close(b.dataset.v)));
@@ -793,11 +859,11 @@ dialog.ts-dlg::backdrop{background:rgba(6,14,22,.55)}
 
   function confirmSwitch(info, opts) {
     return new Promise((resolve) => {
-      const d = makeDialog('ts-switch', 'Switch Google account?');
+      const d = makeDialog('ts-switch', t('Switch Google account?'));
       d.querySelector('.ts-body').innerHTML = `
-        <p class="ts-p">${esc(opts.title || 'This app')} on this device was synced with <b>${esc(info.from.email)}</b>. You signed in as <b>${esc(info.to.email)}</b>.</p>
-        <p class="ts-p">To keep two people's data apart, switching <b>removes this app's data from this device</b> and then loads ${esc(info.to.email)}'s copy from Drive, if there is one. ${esc(info.from.email)}'s Drive copy isn't touched.</p>
-        <div class="ts-btns"><button type="button" class="ts-btn" data-v="no">Cancel</button><button type="button" class="ts-btn ts-danger" data-v="yes">Switch and clear this device</button></div>`;
+        <p class="ts-p">${t('{title} on this device was synced with <b>{from}</b>. You signed in as <b>{to}</b>.', { title: esc(opts.title || t('This app')), from: esc(info.from.email), to: esc(info.to.email) })}</p>
+        <p class="ts-p">${t("To keep two people's data apart, switching <b>removes this app's data from this device</b> and then loads {to}'s copy from Drive, if there is one. {from}'s Drive copy isn't touched.", { from: esc(info.from.email), to: esc(info.to.email) })}</p>
+        <div class="ts-btns"><button type="button" class="ts-btn" data-v="no">${t('Cancel')}</button><button type="button" class="ts-btn ts-danger" data-v="yes">${t('Switch and clear this device')}</button></div>`;
       const onClose = () => { d.removeEventListener('close', onClose); resolve(d.returnValue === 'yes'); };
       d.querySelectorAll('[data-v]').forEach((b) => b.addEventListener('click', () => d.close(b.dataset.v)));
       d.addEventListener('close', onClose);
@@ -809,7 +875,7 @@ dialog.ts-dlg::backdrop{background:rgba(6,14,22,.55)}
   function confirmBox(title, text, yes) {
     return new Promise((resolve) => {
       const d = makeDialog('ts-confirm', title);
-      d.querySelector('.ts-body').innerHTML = `<p class="ts-p">${text}</p><div class="ts-btns"><button type="button" class="ts-btn" data-v="no">Cancel</button><button type="button" class="ts-btn ts-danger" data-v="yes">${esc(yes)}</button></div>`;
+      d.querySelector('.ts-body').innerHTML = `<p class="ts-p">${text}</p><div class="ts-btns"><button type="button" class="ts-btn" data-v="no">${t('Cancel')}</button><button type="button" class="ts-btn ts-danger" data-v="yes">${esc(yes)}</button></div>`;
       const onClose = () => { d.removeEventListener('close', onClose); resolve(d.returnValue === 'yes'); };
       d.querySelectorAll('[data-v]').forEach((b) => b.addEventListener('click', () => d.close(b.dataset.v)));
       d.addEventListener('close', onClose);
@@ -819,7 +885,7 @@ dialog.ts-dlg::backdrop{background:rgba(6,14,22,.55)}
   }
 
   function renderSheet(engine) {
-    const d = makeDialog('ts-sheet', 'Google Drive sync');
+    const d = makeDialog('ts-sheet', t('Google Drive sync'));
     const s = engine.status();
     const info = describe(s);
     const dev = store.get(K.device, null);
@@ -827,23 +893,23 @@ dialog.ts-dlg::backdrop{background:rgba(6,14,22,.55)}
     const p = prefs();
     let html = `<div class="ts-status" data-tone="${info.tone}">${svg(info.icon)}<div><b>${esc(info.label)}</b>${s.account ? `<span>${esc(s.account.email)}</span>` : ''}</div></div>`;
     if (s.state === 'unconfigured') {
-      html += `<p class="ts-p">Once it's set up, you'll be able to keep a copy of this app's data in your own Google Drive, so it survives reinstalling the app, clearing the browser or changing phone.</p><p class="ts-note">Your data stays on this device until then. Use the app's backup export to move it by hand.</p>`;
+      html += `<p class="ts-p">${t("Once it's set up, you'll be able to keep a copy of this app's data in your own Google Drive, so it survives reinstalling the app, clearing the browser or changing phone.")}</p><p class="ts-note">${t("Your data stays on this device until then. Use the app's backup export to move it by hand.")}</p>`;
     } else if (!s.connected) {
-      html += `<p class="ts-p">Keep a copy of ${esc(engine.title || "this app's")} data in your own Google Drive, in a hidden app folder only these tools can open. It survives reinstalling, clearing the browser or changing phone, and keeps your devices in step.</p>
-        <p class="ts-p">Nothing is sent anywhere else. You can disconnect at any time.</p>
-        <div class="ts-btns"><button type="button" class="ts-btn ts-primary" data-act="connect"${online() ? '' : ' disabled'}>${online() ? 'Connect Google Drive' : "You're offline"}</button></div>`;
+      html += `<p class="ts-p">${t('Keep a copy of {title} data in your own Google Drive, in a hidden app folder only these tools can open. It survives reinstalling, clearing the browser or changing phone, and keeps your devices in step.', { title: esc(engine.title || t("this app's")) })}</p>
+        <p class="ts-p">${t('Nothing is sent anywhere else. You can disconnect at any time.')}</p>
+        <div class="ts-btns"><button type="button" class="ts-btn ts-primary" data-act="connect"${online() ? '' : ' disabled'}>${online() ? t('Connect Google Drive') : t("You're offline")}</button></div>`;
     } else {
       html += `<dl class="ts-facts">
-        <dt>Last sync</dt><dd>${s.lastSyncAt ? esc(fmtDateTime(s.lastSyncAt)) + ' (' + esc(ago(s.lastSyncAt)) + ')' : 'Not yet'}</dd>
-        ${s.base && s.base.device ? `<dt>Drive copy</dt><dd>from ${esc(s.base.device)}</dd>` : ''}
-        <dt>This device</dt><dd>${esc(dev ? dev.name : deviceLabel())}</dd></dl>`;
-      if (s.state === 'conflict') html += `<div class="ts-btns"><button type="button" class="ts-btn ts-primary" data-act="conflict">Choose which version to keep</button></div>`;
-      else if (s.state === 'paused') html += `<p class="ts-p">Google gives these tools access for about an hour at a time. Your changes are kept on this device and sync as soon as you resume.</p><div class="ts-btns"><button type="button" class="ts-btn ts-primary" data-act="resume">Resume sync</button></div>`;
-      else html += `<div class="ts-btns"><button type="button" class="ts-btn ts-primary" data-act="sync"${online() && s.state !== 'syncing' ? '' : ' disabled'}>Sync now</button></div>`;
-      if (s.state === 'error' && (s.error || s.lastError)) html += `<p class="ts-note">${esc(s.error || s.lastError)}</p>`;
-      html += (redirectReady() ? `<label class="ts-switch"><input type="checkbox" data-act="auto"${p.autoResume ? ' checked' : ''}><span>Reconnect automatically when the app opens<small>When the hour-long Google access has run out, the app briefly visits Google and comes straight back. Turn off to tap “Resume sync” instead.</small></span></label>` : '') + `
-        <div class="ts-btns" style="margin-top:14px"><button type="button" class="ts-btn" data-act="disconnect">Disconnect</button><button type="button" class="ts-btn ts-danger" data-act="delete">Delete Drive copy</button></div>
-        <p class="ts-note">Stored in the hidden app folder of ${esc(s.account ? s.account.email : 'your Drive')}. To revoke access entirely, remove it in your Google Account under Security → Third-party connections.</p>`;
+        <dt>${t('Last sync')}</dt><dd>${s.lastSyncAt ? esc(fmtDateTime(s.lastSyncAt)) + ' (' + esc(ago(s.lastSyncAt)) + ')' : t('Not yet')}</dd>
+        ${s.base && s.base.device ? `<dt>${t('Drive copy')}</dt><dd>${t('from {device}', { device: esc(tDevice(s.base.device)) })}</dd>` : ''}
+        <dt>${t('This device')}</dt><dd>${esc(tDevice(dev ? dev.name : deviceLabel()))}</dd></dl>`;
+      if (s.state === 'conflict') html += `<div class="ts-btns"><button type="button" class="ts-btn ts-primary" data-act="conflict">${t('Choose which version to keep')}</button></div>`;
+      else if (s.state === 'paused') html += `<p class="ts-p">${t('Google gives these tools access for about an hour at a time. Your changes are kept on this device and sync as soon as you resume.')}</p><div class="ts-btns"><button type="button" class="ts-btn ts-primary" data-act="resume">${t('Resume sync')}</button></div>`;
+      else html += `<div class="ts-btns"><button type="button" class="ts-btn ts-primary" data-act="sync"${online() && s.state !== 'syncing' ? '' : ' disabled'}>${t('Sync now')}</button></div>`;
+      if (s.state === 'error' && (s.error || s.lastError)) html += `<p class="ts-note">${esc(t(s.error || s.lastError))}</p>`;
+      html += (redirectReady() ? `<label class="ts-switch"><input type="checkbox" data-act="auto"${p.autoResume ? ' checked' : ''}><span>${t('Reconnect automatically when the app opens')}<small>${t('When the hour-long Google access has run out, the app briefly visits Google and comes straight back. Turn off to tap “Resume sync” instead.')}</small></span></label>` : '') + `
+        <div class="ts-btns" style="margin-top:14px"><button type="button" class="ts-btn" data-act="disconnect">${t('Disconnect')}</button><button type="button" class="ts-btn ts-danger" data-act="delete">${t('Delete Drive copy')}</button></div>
+        <p class="ts-note">${t('Stored in the hidden app folder of {account}. To revoke access entirely, remove it in your Google Account under Security → Third-party connections.', { account: esc(s.account ? s.account.email : t('your Drive')) })}</p>`;
     }
     body.innerHTML = html;
     body.querySelectorAll('[data-act]').forEach((el) => el.addEventListener(el.type === 'checkbox' ? 'change' : 'click', () => onAct(engine, el.dataset.act, el)));
@@ -853,15 +919,15 @@ dialog.ts-dlg::backdrop{background:rgba(6,14,22,.55)}
   async function onAct(engine, act, el) {
     if (act === 'connect' || act === 'resume') {
       const r = await engine.connect({ interactive: true });
-      if (r === 'cancelled') { const s = engine.status(); if (s.error) toastInSheet(s.error); }
+      if (r === 'cancelled') { const s = engine.status(); if (s.error) toastInSheet(t(s.error)); }
     } else if (act === 'sync') engine.sync('manual');
     else if (act === 'conflict') { closeSheet(); const c = await askConflict(engine.status().conflict, engine.opts); if (c) engine.chooseConflict(c); }
     else if (act === 'auto') store.set(K.prefs, { ...store.get(K.prefs, {}), autoResume: el.checked, silentGuardUntil: 0 });
     else if (act === 'disconnect') {
-      if (await confirmBox('Disconnect sync?', 'This app stops syncing on this device. Your data stays here, and the copy in Drive stays there.', 'Disconnect')) { await engine.disconnect(); dropUnusedTokens(); }
+      if (await confirmBox(t('Disconnect sync?'), t('This app stops syncing on this device. Your data stays here, and the copy in Drive stays there.'), t('Disconnect'))) { await engine.disconnect(); dropUnusedTokens(); }
     } else if (act === 'delete') {
-      if (await confirmBox('Delete the Drive copy?', "This deletes this app's copy from your Google Drive and stops syncing here. The data on this device isn't touched, but other devices will no longer get updates.", 'Delete Drive copy')) {
-        try { await engine.disconnect({ deleteRemote: true }); } catch (e) { toastInSheet(e.message || 'Could not delete: reconnect and try again'); }
+      if (await confirmBox(t('Delete the Drive copy?'), t("This deletes this app's copy from your Google Drive and stops syncing here. The data on this device isn't touched, but other devices will no longer get updates."), t('Delete Drive copy'))) {
+        try { await engine.disconnect({ deleteRemote: true }); } catch (e) { toastInSheet(t(e.message || 'Could not delete: reconnect and try again')); }
       }
     }
     const d = document.getElementById('ts-sheet');
@@ -925,6 +991,10 @@ dialog.ts-dlg::backdrop{background:rgba(6,14,22,.55)}
       throw new Error('TunaSync.register needs { app, exportData, importData }');
     }
     if (engines.has(opts.app)) return engines.get(opts.app);
+    if (!primary) { // one app per page: its language is the sheet's language
+      if (opts.locale && LOCALES[opts.locale]) LOCALE = opts.locale;
+      if (opts.strings && typeof opts.strings === 'object') OVERRIDE = { ...opts.strings };
+    }
     const deps = {
       fetch: (...a) => root.fetch(...a), store, tokens, now: Date.now, online,
       get configured() { return configured(); },
@@ -950,7 +1020,7 @@ dialog.ts-dlg::backdrop{background:rgba(6,14,22,.55)}
           const st = engine._state();
           if (!pend.silent || st.connected) { await engine.afterToken(redirectResult.token, { connect: pend.purpose === 'sync' }); if (pend.purpose !== 'sync') engine.sync('init'); return; }
         } else if (!redirectResult.pending.silent && redirectResult.error && redirectResult.error !== 'access_denied') {
-          engine.sync('init'); setTimeout(() => { openSheet(engine); toastInSheet('Google sign-in failed: ' + redirectResult.error); }, 50);
+          engine.sync('init'); setTimeout(() => { openSheet(engine); toastInSheet(t('Google sign-in failed: {error}', { error: redirectResult.error })); }, 50);
           return;
         }
       }

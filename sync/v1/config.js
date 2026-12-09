@@ -13,4 +13,4 @@ export const REDIRECT_URIS = {
 // Set to true once every URI above (and each non-github.io app page) is under "Authorized redirect URIs".
 // While false, sign-in always uses Google's popup (also on iPhone/iPad) and the automatic reconnect at
 // start-up is off, so nobody is sent to a redirect URI Google doesn't know.
-export const REDIRECT_READY = false;
+export const REDIRECT_READY = true;
