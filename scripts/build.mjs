@@ -14,7 +14,7 @@ import { readFile, writeFile, mkdir, cp, rm, access } from 'node:fs/promises';
 const OWNER = 'afonsobranco';
 const SITE = `https://${OWNER}.github.io`;
 const OUT = '_site';
-const COPY = ['index.html', 'styles.css', 'app.js', 'projects.json', 'sw.js', 'manifest.webmanifest', 'icons', 'go'];
+const COPY = ['index.html', 'styles.css', 'app.js', 'projects.json', 'sw.js', 'manifest.webmanifest', 'icons', 'go', 'sync'];
 const MAX_SHORTCUTS = 4; // Android shows up to 4
 
 const TOKEN = process.env.GITHUB_TOKEN;
@@ -32,7 +32,8 @@ const exists = (p) => access(p).then(() => true, () => false);
 // ---------- 1. Copy static files ----------
 await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
-for (const f of COPY) await cp(f, `${OUT}/${f}`, { recursive: true });
+// sync/: the shared Google Drive sync module (served at /sync/v1/…); its tests stay out of the site.
+for (const f of COPY) await cp(f, `${OUT}/${f}`, { recursive: true, filter: (src) => !/(^|[\\/])sync[\\/]test([\\/]|$)/.test(src) });
 
 const projects = JSON.parse(await readFile('projects.json', 'utf8')).filter((p) => p.name && p.url && !p.hidden);
 

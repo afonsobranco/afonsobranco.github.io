@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Connecting…</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 16px/1.4 system-ui, -apple-system, sans-serif; background: Canvas; color: CanvasText; }
+    p { opacity: .7; }
+  </style>
+</head>
+<body>
+  <p id="msg">Connecting to Google Drive…</p>
+  <script>
+    /* Tuna Sync redirect landing page (OAuth implicit flow). Google sends the browser here with
+       #access_token=…&state=… ; we check the state against the one the app saved, keep the token
+       for the app (same origin, so localStorage is shared) and go back to the page that started it.
+       The return address comes from localStorage, never from the URL, so this can't be used as an open redirect. */
+    (function () {
+      var get = function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+      var set = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+      var p = new URLSearchParams(location.hash.replace(/^#/, '') || location.search.replace(/^\?/, ''));
+      var pending = get('tuna-sync-auth-pending');
+      var state = p.get('state');
+      if (!pending || !state || state !== pending.state || Date.now() - pending.at > 30 * 60e3) {
+        document.getElementById('msg').textContent = 'This sign-in link has expired. Go back to the app and try again.';
+        return;
+      }
+      if (p.get('access_token')) {
+        var tokens = get('tuna-sync-tokens') || {};
+        tokens._new = { access_token: p.get('access_token'), expires_at: Date.now() + (+p.get('expires_in') || 3600) * 1000, scope: p.get('scope') || '' };
+        set('tuna-sync-tokens', tokens);
+        set('tuna-sync-auth-result', { state: state, ok: true, at: Date.now() });
+      } else {
+        set('tuna-sync-auth-result', { state: state, ok: false, error: p.get('error') || 'unknown_error', at: Date.now() });
+      }
+      history.replaceState(null, '', location.pathname);
+      var back = String(pending['return'] || '/');
+      if (back.indexOf(location.origin + '/') !== 0) back = '/';
+      location.replace(back);
+    })();
+  </script>
+</body>
+</html>
