@@ -1009,6 +1009,9 @@ dialog.ts-dlg::backdrop{background:rgba(6,14,22,.55)}
       const e = app ? engines.get(app) : primary; const st = e && e._state();
       return !!tokens.get(st && st.account && st.account.id, scopes);
     },
+    /* Loads Google's sign-in script ahead of a Connect button the app shows itself (e.g. Calendar), so the tap
+       opens Google's window at once; Safari blocks popups opened after an async load. No-op if not needed. */
+    preload() { configReady.then(() => { if (configured() && usePopup() && online()) loadGIS().catch(() => {}); }); },
     redirectResult: () => redirectResult,
     blobToBase64, base64ToBlob,
   };

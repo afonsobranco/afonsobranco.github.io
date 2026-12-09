@@ -49,6 +49,7 @@ Other methods:
 - **`TunaSync.ready()`** resolves to `true`/`false` once `config.js` has loaded, meaning whether sync is set up.
 - **`TunaSync.mount()`** repaints chips added after `register`.
 - **`TunaSync.getAccessToken(scopes, { interactive, app })`** is for other Google APIs (Holidays uses it for Calendar). It returns a token string for the synced account with the Drive scope plus `scopes`, asked for incrementally. With `interactive: false` it returns `null` instead of asking. On iPhone it may reload the page through Google; the app should pick the work up again on load.
+- **`TunaSync.preload()`** loads Google's sign-in script ahead of time. Call it when you show your own Connect button (for example when a Settings screen opens), so the tap opens Google's window at once; Safari blocks popups that open after an async load. The sync sheet does this by itself.
 - **`TunaSync.hasScopes(scopes, app?)`** reports whether a live token has those scopes.
 - **`TunaSync.blobToBase64` / `base64ToBlob`** are helpers for apps that keep photos as data URLs.
 
