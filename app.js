@@ -37,6 +37,7 @@
     homecheck: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="m9 14 2 2 4-4"/>',
     recipe: '<path d="M5 4h11l-1.2 15.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M15.7 7h1.8a2.5 2.5 0 0 1 0 5h-2.2"/><path d="M8 9h3M8 13h3M8 17h3"/>',
     scan: '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7.5" y="6.5" width="9" height="11" rx="1"/><path d="M10 10h4M10 13h4"/>',
+    holidays: '<rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="12" cy="15" r="2"/><path d="M12 11.5v.5M12 18v.5M8.5 15h.5M15 15h.5"/>',
     tool: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>'
   };
 

@@ -194,6 +194,16 @@
     "keywords": "recipe receita scale cups chávena grams gramas colher kitchen cozinha timer temporizador oven forno convert"
   },
   {
+    "name": "Holidays & Long Weekends",
+    "url": "https://afonsobranco.github.io/holidays-pt/",
+    "repo": "https://github.com/afonsobranco/holidays-pt",
+    "description": "PT holidays incl. your municipal one, best long weekends for your leave, sync.",
+    "category": "Everyday",
+    "icon": "holidays",
+    "accent": "#e07a5f",
+    "keywords": "holidays feriados pontes férias leave long weekend fim de semana prolongado calendar calendário google municipal"
+  },
+  {
     "name": "PDF Fusion",
     "url": "https://afonsobranco.github.io/pdf-fusion/",
     "repo": "https://github.com/afonsobranco/pdf-fusion",
