@@ -204,6 +204,36 @@
     "keywords": "holidays feriados pontes férias leave long weekend fim de semana prolongado calendar calendário google municipal holidays long weekends"
   },
   {
+    "name": "Pet Care",
+    "url": "https://afonsobranco.github.io/pet-care/",
+    "repo": "https://github.com/afonsobranco/pet-care",
+    "description": "Vaccines, deworming, vet visits, weight and food stock per pet, with reminders.",
+    "category": "Everyday",
+    "icon": "paw",
+    "accent": "#9d2789",
+    "keywords": "pet pets animal animais dog cão cat gato vet veterinário vaccine vacina deworming desparasitação weight peso food ração reminders lembretes"
+  },
+  {
+    "name": "Reading List",
+    "url": "https://afonsobranco.github.io/reading-list/",
+    "repo": "https://github.com/afonsobranco/reading-list",
+    "description": "Track books: scan or search to add, log pages, keep quotes, hit your yearly goal.",
+    "category": "Everyday",
+    "icon": "book",
+    "accent": "#8c1c3c",
+    "keywords": "books livros reading leitura isbn scan ebook kindle goodreads quotes citações goal objetivo pages páginas library biblioteca"
+  },
+  {
+    "name": "Watchlist",
+    "url": "https://afonsobranco.github.io/watchlist/",
+    "repo": "https://github.com/afonsobranco/watchlist",
+    "description": "Films and series: search TMDB, see where to stream in Portugal, tick off episodes and see what's up next.",
+    "category": "Everyday",
+    "icon": "watch",
+    "accent": "#4338ca",
+    "keywords": "movies filmes series séries tv watchlist episodes episódios streaming netflix tmdb justwatch where to watch onde ver"
+  },
+  {
     "name": "PDF Fusion",
     "url": "https://afonsobranco.github.io/pdf-fusion/",
     "repo": "https://github.com/afonsobranco/pdf-fusion",
